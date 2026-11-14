@@ -2,7 +2,7 @@
 
 Goal: a daycare game where the player cares for his own 16 creatures through scheduled days, with real juggling and no way to lose.
 For: the shelf's youngest player, on his iPad. "He loves it" means he replays days to beat his hearts, reads every creature's story pages, and asks for more things to build.
-Approach: one flat file, daycare.html, in the Game Shelf repo root. Built in four phases. Dad plays each phase. The player gets it once growth and upgrades are in (after Phase 3 or 4).
+Approach: one flat file, daycare.html, in the Game Shelf repo root. Built in four phases. Mot put it on the shelf for the player after the Guide wiring (Nov 14 2026); later phases ship as updates.
 Files: daycare.html (the whole game), daycare-plan.md (this plan and its ledger), creature-guide.html (the Creature Guide, owned by its own build, must sit in the same folder).
 
 ## Decided (by Mot, Nov 13 and 14 2026)
@@ -23,6 +23,7 @@ Files: daycare.html (the whole game), daycare-plan.md (this plan and its ledger)
 - "Creature Maker" on the front desk opens creature-guide.html inside the daycare with a Back bar. This is where new arrivals get designed.
 - "Meet" on the sign-in sheet shows the creature's Guide page: bio, what it knows, who it learned from, who it taught.
 - Next step Mot named: evolve the Maker so designing new arrivals is part of the daycare itself.
+- Decided: the Maker asks nothing new. Daycare quirks (schedule, needs, calm-down, stuck issues, patience) stay hidden and he discovers them by playing. Phase 2 hides the Meet card's daycare lines until each has been seen.
 
 ## Claude's calls (change any of these)
 - One currency: every heart counts toward that creature's bond and into the wallet.
@@ -35,7 +36,7 @@ Files: daycare.html (the whole game), daycare-plan.md (this plan and its ledger)
 - Guide traits steer daycare quirks: Sleepy gets sleepy fast, Bouncy or Wild gets bored easily, Silly gets messy fast, Calm or Gentle is very patient, Shy calms best in the quiet corner, Cuddly with the squishy pillow, Proud wants it perfect, Bossy wants no help, Grumpy stays upset about mistakes, Wild or Loud does not listen. Everything else comes from a hash of the creature's id so it stays the same every day.
 - A skill a creature knows in the Guide makes the matching daycare task 40 percent faster (nap skills for the nap mat, washing skills for the tub, and so on), matched by whole words.
 - In daycare, a fussy creature shows the Guide's wobbly mouth and a loud one shows the "oh" mouth.
-- Not registered on the shelf (index tile, sw.js, GAME_KEYS, achievements) until Phase 4.
+- On the shelf since v0.3 (shelf v79): Old Video Games box after Oops Lab, daycare.html and creature-guide.html in the offline cache. No GAME_KEYS or achievements entry, same as Oops Lab, until it records plays.
 
 ## Global constraints
 - Storage key: daycare_v1 = {v:2, day, wallet, bond:{key:hearts}, dayBest:{dayN:{total, per:{key:hearts}}}, notes:[]}. Keys are g<Guide id> for his creatures, s<number> for stand-ins, inv for the invite slot. v1 saves migrate on load. Guarded localStorage with in-memory fallback. Migrate forward, never wipe.
@@ -69,7 +70,7 @@ Delivers: build and upgrade menu paid from the wallet, creature requests with a 
 Depends on: wallet, bond, LEVELS.
 
 ### Phase 4: Polish and the shelf
-Delivers: (his creatures are already in as of v0.2) motion and polish, shelf tile, sw.js precache entry, GAME_KEYS and achievements entries, break-it pass.
+Delivers: (his creatures are in as of v0.2, shelf tile as of v0.3) motion and polish, GAME_KEYS and achievements entries if it starts recording plays, break-it pass.
 
 ## Ledger
 Phase 1: complete, v0.1, Nov 14 2026, proof: node syntax check, unit tests of schedule and scoring across 40 days, headless tap-through at 320x568, 915x412, 1024x768, 768x1024 (invite, care, stuck moment, rotation, full bot-played day, untouched day), Breaker run with 0 crashes, fit check 0 problems.
@@ -81,3 +82,4 @@ Guide wiring: complete, v0.2, Nov 14 2026, proof: every Guide look option render
 Break-it on v0.2: reviewer found 1 Break (Back to the daycare threw away a creature mid-design; now asks for a second tap when the Guide's form is open) and 5 Fixes (long names on the phone sheet and in the room, slow rotation past 18 creatures, skills matched inside other words, unescaped topping from a hand-edited save). All fixed and rechecked.
 Ruling: the Guide file is not edited by the daycare build | it has its own chat and version line | cost if wrong: none, it runs in a frame.
 Open: creature-guide.html loads its fonts from Google's font server; the daycare itself contacts nothing. Real iPad check of typing and scrolling inside the Maker frame.
+Shelf: v0.3, Nov 14 2026, shelf v79. Daycare box in Old Video Games, back-to-shelf link on the front desk, sw.js cache gameshelf-v79 with daycare.html and creature-guide.html. Proof: local copy of the live repo with the changes, first-run player pick, open the box, tap the cartridge, back link returns to the shelf, both files in the offline cache, at iPad portrait, iPad landscape and phone. Fit check 0 problems.

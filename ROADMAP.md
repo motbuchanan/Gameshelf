@@ -1,7 +1,7 @@
 # Game Shelf: Roadmap
 
 Repo: `motbuchanan/gameshelf` · Live: https://motbuchanan.github.io/gameshelf/
-Last updated: 2026-11-12
+Last updated: 2026-11-14
 
 This file is the single organizing record for the shelf: what each app is,
 what state it's in, what's shipped, and what's next. Update it when a version
@@ -138,6 +138,21 @@ so it is not in Most Played or the shelf achievements (no GAME_KEYS / NAMES entr
 - [ ] Next from the retention list: Invention Workshop (design your own card / crew member), Dad Duels, seasonal events **IDEA**
 - [ ] Optional: record plays to `oopslab_games` (needs gamenight GAME_KEYS + achievements NAMES) **IDEA**
 - [ ] Art pass for the other contraptions and the moon (v0.6 detail is Test Yard + catapult) **IDEA**
+
+### Creature Daycare: run a daycare for his own creatures  **ACTIVE**
+Path: `daycare.html` (+ `creature-guide.html` beside it) · Current: **v0.3** (2026-11-14) · shelf **v79** (Old Video Games box, ARCADE_H, sits after Oops Lab)
+Multi-creature caregiving juggler. Each game day has a posted sign-in sheet plus one invite slot; 3 creatures at once
+(4 from Day 4); tap a creature to help it, line up one NEXT; ignored needs go fussy then loud (loud spreads to
+creatures standing close); stuck moments on any task (calm down, then find what helps); can't lose, each creature
+goes home with 1 to 3 hearts. The roster is read from the Creature Guide's save (`garrett_creature_guide_v1`,
+READ ONLY, never written by the daycare) and drawn with the Guide's own drawing code; stand-ins fill up to 16.
+"Creature Maker" opens `creature-guide.html` in a frame; "Meet" shows a creature's Guide page.
+Progress in localStorage `daycare_v1` (v2 schema). No gamenight.js and no `_games` record yet, so no GAME_KEYS /
+achievements NAMES entry needed. `creature-guide.html` is in the sw.js precache list: it must stay in the repo root.
+Full plan and ledger: `daycare-plan.md`.
+- [ ] Phase 2: creature book, bond levels unlock story pages and learned skills; quirks hidden until he sees them **IDEA**
+- [ ] Phase 3: wallet, build and upgrade, creature requests, fourth-creature spot as a purchase **IDEA**
+- [ ] Phase 4: motion and polish **IDEA**
 
 ### Measure Up: build-a-band math game  **LIVE**
 Path: `/measureup/` · Current: **v0.33** (2026-08-23)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v0.2 · Nov 14 2026">
+<meta name="build" content="v0.3 · Nov 14 2026">
 <meta name="robots" content="noindex">
 <title>Creature Daycare</title>
 <style>
@@ -103,6 +103,7 @@ h2{margin:0 0 6px;color:#ffd166;font-size:clamp(18px,4.6vw,24px)}
 .row button.sel{background:#7bdcb5;color:#16283f;font-weight:bold}
 .row button.main{background:#ffd166;color:#16283f;font-weight:bold}
 .big.alt{background:#7bdcb5}
+.shelfback{align-self:flex-start;color:#f4f7fb;text-decoration:none;display:inline-flex;align-items:center}
 #makerOver{position:fixed;top:0;right:0;bottom:0;left:0;background:#16283f;display:none;flex-direction:column;z-index:8;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #makerOver.on{display:flex}
 #makerBar{flex:0 0 auto;padding:8px;display:flex;justify-content:center}
@@ -120,6 +121,7 @@ h2{margin:0 0 6px;color:#ffd166;font-size:clamp(18px,4.6vw,24px)}
 <body>
 
 <div id="title" class="screen scroll on">
+  <a class="small shelfback" href="index.html">&larr; Shelf</a>
   <h1>Creature Daycare</h1>
   <div class="box stat" id="titleStat"></div>
   <button class="big" id="goSheet"></button>
