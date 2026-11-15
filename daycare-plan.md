@@ -32,7 +32,8 @@ Files: daycare.html (the whole game), daycare-plan.md (this plan and its ledger)
 - More than one calm-down works. Each creature has a favorite. Wrong "what could help" picks cost nothing.
 - Each creature only gets the issues that fit it (two each).
 - Time slows to 15 percent for everyone else during a stuck moment.
-- Days 1 to 3 allow 3 creatures at once, Day 4 on allows 4. This is a stand-in until Phase 3 makes the fourth spot an unlock.
+- Difficulty is a pace he picks on the sign-in sheet (v0.4, after his feedback: Day 1 too easy, Day 2 just right, Day 3 too hard). Easy going: 3 at once, patience 19, at most 2 needing something at once, 4 s between new needs, fewer stuck moments, 2 quiet-time bells. Busy (default): 3 at once, patience 15, at most 2 needing at once, 2.5 s between needs, 1 bell. Super busy: 4 at once, patience 12, no cap, 1 bell. The pace is saved. Phase 3 can still make the fourth spot something he buys.
+- Quiet time bell: limited uses per day; every waiting creature goes back to calm and no new needs start for 8 seconds.
 - Guide traits steer daycare quirks: Sleepy gets sleepy fast, Bouncy or Wild gets bored easily, Silly gets messy fast, Calm or Gentle is very patient, Shy calms best in the quiet corner, Cuddly with the squishy pillow, Proud wants it perfect, Bossy wants no help, Grumpy stays upset about mistakes, Wild or Loud does not listen. Everything else comes from a hash of the creature's id so it stays the same every day.
 - A skill a creature knows in the Guide makes the matching daycare task 40 percent faster (nap skills for the nap mat, washing skills for the tub, and so on), matched by whole words.
 - In daycare, a fussy creature shows the Guide's wobbly mouth and a loud one shows the "oh" mouth.
@@ -72,6 +73,9 @@ Depends on: wallet, bond, LEVELS.
 ### Phase 4: Polish and the shelf
 Delivers: (his creatures are in as of v0.2, shelf tile as of v0.3) motion and polish, GAME_KEYS and achievements entries if it starts recording plays, break-it pass.
 
+## Look (v0.4)
+- The room is an illustrated daycare drawn in code: aqua polka-dot wall with bunting, windows (landscape), honey wood floor, blue and yellow rug where creatures wander, red door with a green welcome mat. Stations are drawn furniture with a sign: snack table with fruit, clawfoot tub with bubbles and a duck, potty with step stool, toy chest with blocks, nap mat with a teddy, work desk with books. Screens use the same wall, paper cards with dark outlines, a coral sign title and a wood top bar.
+
 ## Ledger
 Phase 1: complete, v0.1, Nov 14 2026, proof: node syntax check, unit tests of schedule and scoring across 40 days, headless tap-through at 320x568, 915x412, 1024x768, 768x1024 (invite, care, stuck moment, rotation, full bot-played day, untouched day), Breaker run with 0 crashes, fit check 0 problems.
 Break-it, Nov 14 2026: Breaker 0 crashes on phone, iPad, storage blocked, landscape. Separate reviewer found 1 Break (a fast double tap on Start over erased the save) and 4 Fixes (unmet-need creatures overstaying past the posted limit, an ignored stuck creature blocking all later stuck moments, replay hearts farmed by swapping the invite, a double tap skipping a stuck-panel step). All fixed and rechecked before delivery. Also done from its list: old-iPad layout fallbacks, text-style hearts, two-tap Quit, Nobody option on the invite, harder heart thresholds (start mood 60, 3 hearts at 80), NEXT scored when tapped, creatures spread out when wandering.
@@ -83,3 +87,5 @@ Break-it on v0.2: reviewer found 1 Break (Back to the daycare threw away a creat
 Ruling: the Guide file is not edited by the daycare build | it has its own chat and version line | cost if wrong: none, it runs in a frame.
 Open: creature-guide.html loads its fonts from Google's font server; the daycare itself contacts nothing. Real iPad check of typing and scrolling inside the Maker frame.
 Shelf: v0.3, Nov 14 2026, shelf v79. Daycare box in Old Video Games, back-to-shelf link on the front desk, sw.js cache gameshelf-v79 with daycare.html and creature-guide.html. Proof: local copy of the live repo with the changes, first-run player pick, open the box, tap the cartridge, back link returns to the shelf, both files in the offline cache, at iPad portrait, iPad landscape and phone. Fit check 0 problems.
+v0.4, Nov 15 2026: pace choice, need pacing (cap and spacing), quiet-time bell, illustrated room and warm restyle. Proof: bot play at each pace with a quick and a slow helper (most creatures needing at once: Easy 1 to 2, Busy 2, Super busy 2 to 3), quiet time by real taps, earlier playthroughs and Guide tests still pass, Breaker 0 crashes, fit check 0 problems.
+Break-it on v0.4: reviewer found no Breaks and 2 Fixes (tapping the picked pace wiped the invite; the quiet-time button squeezed the clock bar on phones). Both fixed, plus from its list: Busy now caps at 2 needing at once (it had matched the Day 3 settings), top-row signs moved above the furniture, need bubbles are tappable, quiet time also calms the creature being helped, stronger text contrast.
