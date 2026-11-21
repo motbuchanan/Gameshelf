@@ -260,7 +260,7 @@ const TOPPING_GROUPS = [
   ['Nature', ['⭐','🌙','☀️','⚡','🔥','💧','❄️','🌈','🌸','🌼','🌺','🍀','🌿','🍄','🐚','☁️','🌵','🍁','🍂']],
   ['Shapes & sparkle', ['💎','✨','🌟','💗','🫧','🎀','💖','🫀','🔮','🧿']]
 ];
-const JELLY_COLORS = ['#F48FB1','#EC5C72','#FF8FA3','#C9A8E8','#9B5DE5','#5D8CE5','#7FD1C1','#7BC86C','#F6C445','#FF9E6B','#7A5C9E','#FFFFFF'];
+const JELLY_COLORS = ['#F48FB1','#EC5C72','#FF8FA3','#C9A8E8','#9B5DE5','#5D8CE5','#7FD1C1','#7BC86C','#F6C445','#FF9E6B','#7A5C9E','#FFFFFF','#FFF3DC','#F7A8D8','#E3B27A','#7A4B2A'];
 const DEFAULT_SKILLS = ['Take a shower','Brush teeth','Wash hands','Get dressed','Clean up','Share toys','Say please','Wait my turn','Listen','Eat veggies','Make friends','Be brave','Take a nap','Tie shoes'];
 const COLORS = [
   ['Vanilla','#F6EFD8'],['Strawberry','#F4B8C4'],['Ruby','#E2607A'],['Matcha','#C7D89B'],
@@ -541,8 +541,67 @@ function jellyShape(x,y,color,delay){
     +'<ellipse cx="'+x+'" cy="'+(y-8.5)+'" rx="4" ry="1.6" fill="#fff" opacity="0.35"/>'
     +'</g>';
 }
+/* ---- drawn treats: foods with no emoji of their own (added Nov 21 2026) ---- */
+function treatWrap(delay,inner){
+  return '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur="2.8s" begin="'+delay+'" repeatCount="indefinite"/>'+inner+'</g>';
+}
+function marshBody(x,y,color,top){
+  const dk=darkenHex(color,0.30), lt=lightenHex(color,0.55);
+  return '<path d="M'+(x-9)+' '+(y-5)+' V'+(y+6)+' Q'+x+' '+(y+11)+' '+(x+9)+' '+(y+6)+' V'+(y-5)+' Z" fill="'+color+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<ellipse cx="'+x+'" cy="'+(y-5)+'" rx="9" ry="3.8" fill="'+(top||lt)+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-6)+' '+(y-1)+' V'+(y+5)+'" stroke="#fff" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>';
+}
+const DRAWN_TREATS = {
+  '__marsh__':{name:'Marshmallow',color:'#FFFFFF',draw:(x,y,c,d)=>treatWrap(d,marshBody(x,y,c))},
+  '__toasty__':{name:'Toasty',color:'#FFF3DC',draw:(x,y,c,d)=>treatWrap(d,
+    '<path d="M'+x+' '+(y+4)+' L'+(x+3)+' '+(y+13)+'" stroke="#8A5A3B" stroke-width="2" stroke-linecap="round"/>'
+    +marshBody(x,y-2,c,'#C98B4A')
+    +'<path d="M'+(x+2)+' '+(y+4)+' q4 1 6 -2" stroke="#C98B4A" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round"/>')},
+  '__cotton__':{name:'Cotton candy',color:'#F7A8D8',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.25), lt=lightenHex(c,0.5);
+    return treatWrap(d,'<path d="M'+(x-3.5)+' '+(y+3)+' L'+x+' '+(y+12)+' L'+(x+3.5)+' '+(y+3)+' Z" fill="#F6EFD8" stroke="#B9A988" stroke-width="1"/>'
+    +'<circle cx="'+(x-5)+'" cy="'+(y-1)+'" r="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/><circle cx="'+(x+5)+'" cy="'+(y-1)+'" r="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<circle cx="'+x+'" cy="'+(y-6)+'" r="6.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/><circle cx="'+x+'" cy="'+(y-1)+'" r="5" fill="'+c+'"/>'
+    +'<path d="M'+(x-3)+' '+(y-8)+' q3 -3 6 0" stroke="'+lt+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>');}},
+  '__pop__':{name:'Popsicle',color:'#FF8FA3',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<rect x="'+(x-1.7)+'" y="'+(y+3)+'" width="3.4" height="9" rx="1.5" fill="#E2C08D" stroke="#A98755" stroke-width="0.8"/>'
+    +'<rect x="'+(x-6.5)+'" y="'+(y-11)+'" width="13" height="16" rx="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-3)+' '+(y-7)+' V'+(y+1)+'" stroke="#fff" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>');}},
+  '__gummy__':{name:'Gummy bear',color:'#EC5C72',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30), o=' fill="'+c+'" stroke="'+dk+'" stroke-width="0.9"';
+    return treatWrap(d,'<circle cx="'+(x-4.5)+'" cy="'+(y-9)+'" r="2.4"'+o+'/><circle cx="'+(x+4.5)+'" cy="'+(y-9)+'" r="2.4"'+o+'/>'
+    +'<circle cx="'+(x-7)+'" cy="'+(y+1)+'" r="2.6"'+o+'/><circle cx="'+(x+7)+'" cy="'+(y+1)+'" r="2.6"'+o+'/>'
+    +'<circle cx="'+(x-4)+'" cy="'+(y+9)+'" r="2.8"'+o+'/><circle cx="'+(x+4)+'" cy="'+(y+9)+'" r="2.8"'+o+'/>'
+    +'<ellipse cx="'+x+'" cy="'+(y+4)+'" rx="6.2" ry="6.5"'+o+'/><circle cx="'+x+'" cy="'+(y-5)+'" r="5.6"'+o+'/>'
+    +'<circle cx="'+(x-2)+'" cy="'+(y-6)+'" r="0.8" fill="'+dk+'"/><circle cx="'+(x+2)+'" cy="'+(y-6)+'" r="0.8" fill="'+dk+'"/>'
+    +'<ellipse cx="'+(x-2)+'" cy="'+(y+2)+'" rx="1.6" ry="3" fill="#fff" opacity="0.45"/>');}},
+  '__macaron__':{name:'Macaron',color:'#C9A8E8',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<path d="M'+(x-10)+' '+(y+3)+' H'+(x+10)+' Q'+(x+10)+' '+(y+9)+' '+x+' '+(y+9)+' Q'+(x-10)+' '+(y+9)+' '+(x-10)+' '+(y+3)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<rect x="'+(x-10.5)+'" y="'+(y-1.5)+'" width="21" height="5" rx="2.5" fill="#FFF7E6" stroke="#D9C9A8" stroke-width="0.8"/>'
+    +'<path d="M'+(x-10)+' '+(y-1)+' Q'+(x-10)+' '+(y-9)+' '+x+' '+(y-9)+' Q'+(x+10)+' '+(y-9)+' '+(x+10)+' '+(y-1)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-5)+' '+(y-6)+' q4 -2 8 0" stroke="#fff" stroke-width="1.4" fill="none" opacity="0.6" stroke-linecap="round"/>');}},
+  '__bean__':{name:'Jelly bean',color:'#7BC86C',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<g transform="rotate(-25 '+x+' '+y+')"><path d="M'+(x-10)+' '+y+' C'+(x-10)+' '+(y-9)+' '+(x+10)+' '+(y-9)+' '+(x+10)+' '+y+' C'+(x+10)+' '+(y+8)+' '+(x+4)+' '+(y+7)+' '+x+' '+(y+4)+' C'+(x-4)+' '+(y+7)+' '+(x-10)+' '+(y+8)+' '+(x-10)+' '+y+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-6)+' '+(y-3)+' q5 -4 11 -1" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.65" stroke-linecap="round"/></g>');}},
+  '__gumdrop__':{name:'Gumdrop',color:'#9B5DE5',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);let dots='';
+    [[-5,3],[0,-3],[5,2],[-2,6],[3,7],[-6,8],[6,7],[1,2]].forEach(p=>{dots+='<circle cx="'+(x+p[0])+'" cy="'+(y+p[1])+'" r="0.9" fill="#fff" opacity="0.85"/>';});
+    return treatWrap(d,'<path d="M'+(x-10)+' '+(y+10)+' Q'+(x-9)+' '+(y-10)+' '+x+' '+(y-10)+' Q'+(x+9)+' '+(y-10)+' '+(x+10)+' '+(y+10)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1" stroke-linejoin="round"/>'+dots);}},
+  '__cream__':{name:'Whipped cream',color:'#FFFFFF',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.22), o=' fill="'+c+'" stroke="'+dk+'" stroke-width="1"';
+    return treatWrap(d,'<ellipse cx="'+x+'" cy="'+(y+6)+'" rx="11" ry="5"'+o+'/><ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="4.5"'+o+'/><ellipse cx="'+x+'" cy="'+(y-5)+'" rx="5" ry="3.6"'+o+'/>'
+    +'<path d="M'+(x-2.5)+' '+(y-7)+' Q'+x+' '+(y-14)+' '+(x+3)+' '+(y-11)+' Q'+(x+1)+' '+(y-9)+' '+(x+2.5)+' '+(y-7)+' Z"'+o+'/>');}},
+  '__roll__':{name:'Cinnamon roll',color:'#E3B27A',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.38);let sp='M'+x+' '+y;
+    for(let i=1;i<=40;i++){const a=i*0.36, r=0.6+i*0.19; sp+=' L'+(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1);}
+    return treatWrap(d,'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="'+sp+'" stroke="'+dk+'" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="M'+(x-7)+' '+(y-3)+' q4 -6 9 -3 q4 2 5 -1" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.9" stroke-linecap="round"/>');}},
+  '__brownie__':{name:'Brownie',color:'#7A4B2A',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.35), lt=lightenHex(c,0.22);
+    return treatWrap(d,'<rect x="'+(x-10)+'" y="'+(y-6)+'" width="20" height="15" rx="2.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-10)+' '+(y-3)+' Q'+(x-10)+' '+(y-8)+' '+(x-6)+' '+(y-8)+' H'+(x+6)+' Q'+(x+10)+' '+(y-8)+' '+(x+10)+' '+(y-3)+' Q'+(x+4)+' '+(y-1)+' '+x+' '+(y-3)+' Q'+(x-5)+' '+(y-5)+' '+(x-10)+' '+(y-3)+' Z" fill="'+lt+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<circle cx="'+(x-4)+'" cy="'+(y+3)+'" r="1.3" fill="'+dk+'"/><circle cx="'+(x+3)+'" cy="'+(y+5)+'" r="1.3" fill="'+dk+'"/><circle cx="'+(x+5)+'" cy="'+(y+1)+'" r="1.1" fill="'+dk+'"/>');}}
+};
+DRAWN_TREATS['__jelly__']={name:'Jelly',color:'#F48FB1',draw:jellyShape};
+function drawnTreat(t){ return (typeof t==='string' && Object.prototype.hasOwnProperty.call(DRAWN_TREATS,t)) ? DRAWN_TREATS[t] : null; }
+function toppingLabel(t){ const dt=drawnTreat(t); return dt ? dt.name : (t||''); }
 function treatSVG(cr,x,y,delay){
-  if(cr.topping==='__jelly__') return jellyShape(x,y,cr.treatColor||'#F48FB1',delay);
+  const dt=drawnTreat(cr.topping); if(dt) return dt.draw(x,y,cr.treatColor||dt.color,delay);
   return '<text class="ctop" x="'+x+'" y="'+y+'" font-size="22" text-anchor="middle" dominant-baseline="middle"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="2.8s" begin="'+delay+'" repeatCount="indefinite"/>'+(cr.topping||'')+'</text>';
 }
 function treatsSVG(cr,topY){
@@ -864,17 +923,17 @@ function formHTML(c){
   const topCard = '<div class="form-card">'
     +'<div class="fgroup"><label class="flab">Name</label><input type="text" id="f_name" value="'+esc(draft.name)+'" placeholder="What\u2019s their name?"></div>'
     +'<div class="fgroup"><label class="flab">Flavor <span class="hint">Their main flavor or kind</span></label><input type="text" id="f_flavor" value="'+esc(draft.flavor)+'" placeholder="Strawberry, Thunder, Bubblegum..."></div></div>';
-  const looks = '<div class="section'+oc('looks')+'"><button type="button" class="sec-head" data-toggle="looks"><span class="sec-title">Looks</span><span class="sec-sum" id="sum-looks"><span class="dot" style="background:'+draft.color+'"></span>'+(draft.topping||'')+'</span>'+chev+'</button><div class="sec-body"><div class="sec-inner">'
+  const looks = '<div class="section'+oc('looks')+'"><button type="button" class="sec-head" data-toggle="looks"><span class="sec-title">Looks</span><span class="sec-sum" id="sum-looks"><span class="dot" style="background:'+draft.color+'"></span>'+toppingLabel(draft.topping)+'</span>'+chev+'</button><div class="sec-body"><div class="sec-inner">'
     +'<div class="sublab">Body color</div><div class="swatches" id="swatches">'
     +COLORS.map(p=>'<div class="sw '+(draft.color===p[1]?'sel':'')+'" data-color="'+p[1]+'" title="'+p[0]+'" style="background:'+p[1]+'"><span class="tick">\u2713</span></div>').join('')
     +'<label class="ccustom">Any<br>color<input type="color" id="customcolor" value="'+draft.color+'"></label></div>'
     +shapeEditorHTML()+optRow('Eyes','eyes',EYESET)+optRow('Mouth','mouth',MOUTHS)+optRow('Arms','arms',ARMSET)+optRow('Feet','feet',FEETSET)+optRow('Emblem','emblem',EMBLEMSET)+optRow('Markings','pattern',PATTERNS)+optRow('Accessory','accessory',ACCESSORIES)
       +hairEditorHTML()+optRow('Hanging hair','hairExtra',HAIREXTRA)
     +'<div class="sublab">Toppings <span class="sublab-note">one or two on top</span></div>'
+    +'<div class="topgroup-label">Drawn treats <span class="sublab-note">pick one, then pick its color below</span></div><div class="emoji-pick">'+Object.keys(DRAWN_TREATS).map(k=>'<button type="button" class="emo'+(draft.topping===k?' sel':'')+'" data-treat="'+k+'" aria-label="'+DRAWN_TREATS[k].name+'" style="width:auto;height:auto;min-width:64px;padding:4px 6px;display:inline-flex;flex-direction:column;align-items:center;font-size:10px;font-weight:700;line-height:1.1;color:var(--berry)"><svg viewBox="-15 -15 30 30" width="34" height="34" style="pointer-events:none">'+DRAWN_TREATS[k].draw(0,0,DRAWN_TREATS[k].color,'0s')+'</svg>'+DRAWN_TREATS[k].name+'</button>').join('')+'</div>'
     +TOPPING_GROUPS.map(g=>'<div class="topgroup-label">'+g[0]+'</div><div class="emoji-pick">'+g[1].map(e=>emoBtn(e)).join('')+'</div>').join('')
-    +(state.customToppings.length?'<div class="topgroup-label">Yours</div><div class="emoji-pick">'+state.customToppings.map(e=>emoBtn(e)).join('')+'</div>':'')
-    +'<div class="topgroup-label">Special</div><div class="emoji-pick"><button type="button" class="emo'+(draft.topping==="__jelly__"?" sel":"")+'" data-treat="jelly" style="font-size:13px;font-weight:700;color:var(--berry)">Jelly</button></div>'
-    +'<div class="sublab">Jelly color</div><div class="swatches" id="jellyswatches">'+JELLY_COLORS.map(hex=>'<div class="sw '+((draft.treatColor||"#F48FB1")===hex?"sel":"")+'" data-jellycolor="'+hex+'" style="background:'+hex+'"><span class="tick">\u2713</span></div>').join('')+'<label class="ccustom">Any<br>color<input type="color" id="jellycolor" value="'+(draft.treatColor||"#F48FB1")+'"></label></div>'
+    +(state.customToppings.filter(e=>!drawnTreat(e)).length?'<div class="topgroup-label">Yours</div><div class="emoji-pick">'+state.customToppings.filter(e=>!drawnTreat(e)).map(e=>emoBtn(e)).join('')+'</div>':'')
+    +'<div class="sublab">Treat color <span class="sublab-note">for drawn treats</span></div><div class="swatches" id="jellyswatches">'+JELLY_COLORS.map(hex=>'<div class="sw '+((draft.treatColor||"#F48FB1")===hex?"sel":"")+'" data-jellycolor="'+hex+'" style="background:'+hex+'"><span class="tick">\u2713</span></div>').join('')+'<label class="ccustom">Any<br>color<input type="color" id="jellycolor" value="'+(draft.treatColor||"#F48FB1")+'"></label></div>'
     +'<div class="sublab">How many treats</div><div class="preset-row"><button type="button" class="trait'+(((draft.treatCount||2)===1)?" sel":"")+'" data-treatcount="1">One</button><button type="button" class="trait'+(((draft.treatCount||2)===2)?" sel":"")+'" data-treatcount="2">Two</button></div>'
     +'<div class="addrow"><input type="text" id="add_topping" maxlength="4" placeholder="Add an emoji topping"><button type="button" class="btn small" data-act="add-topping">Add</button></div>'
     +'</div></div></div>';
@@ -931,7 +990,7 @@ function pvColor(c, doPop){
 }
 function pvTopping(e){ document.querySelectorAll('#pv-stage .ctop').forEach(t=>t.textContent=e); pvPop(); updateSummaries(); }
 function updateSummaries(){
-  const a=document.getElementById('sum-looks'); if(a) a.innerHTML='<span class="dot" style="background:'+draft.color+'"></span>'+(draft.topping||'')+(draft.topping||'');
+  const a=document.getElementById('sum-looks'); if(a) a.innerHTML='<span class="dot" style="background:'+draft.color+'"></span>'+(drawnTreat(draft.topping)?toppingLabel(draft.topping):(draft.topping||'')+(draft.topping||''));
   const b=document.getElementById('sum-personality'); if(b) b.textContent=draft.traits.length?('('+draft.traits.length+')'):'';
   const c=document.getElementById('sum-skills'); if(c) c.textContent=draft.knowledge.length?('('+draft.knowledge.length+')'):'';
 }
@@ -1114,8 +1173,13 @@ function wire(){
     document.querySelectorAll('.emo').forEach(x=>x.classList.remove('sel'));
     b.classList.add('sel'); rebuildCreature();
   }));
-  const jbtn=document.querySelector('[data-treat="jelly"]');
-  if(jbtn) jbtn.addEventListener('click',()=>{ draft.topping='__jelly__'; document.querySelectorAll('.emo').forEach(x=>x.classList.remove('sel')); jbtn.classList.add('sel'); rebuildCreature(); });
+  document.querySelectorAll('[data-treat]').forEach(tb=>tb.addEventListener('click',()=>{
+    const k=tb.getAttribute('data-treat'); if(draft.topping!==k) draft.treatColor=DRAWN_TREATS[k].color; draft.topping=k;
+    document.querySelectorAll('.emo').forEach(x=>x.classList.remove('sel')); tb.classList.add('sel');
+    document.querySelectorAll('#jellyswatches .sw').forEach(x=>x.classList.toggle('sel',x.getAttribute('data-jellycolor')===draft.treatColor));
+    const jc0=document.getElementById('jellycolor'); if(jc0) jc0.value=draft.treatColor;
+    rebuildCreature(); updateSummaries();
+  }));
   document.querySelectorAll('#jellyswatches .sw').forEach(s=>s.addEventListener('click',()=>{ draft.treatColor=s.getAttribute('data-jellycolor'); document.querySelectorAll('#jellyswatches .sw').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); rebuildCreature(); }));
   const jc=document.getElementById('jellycolor'); if(jc) jc.addEventListener('input',()=>{ draft.treatColor=jc.value; rebuildCreature(); });
   document.querySelectorAll('[data-treatcount]').forEach(b=>b.addEventListener('click',()=>{ draft.treatCount=parseInt(b.getAttribute('data-treatcount'),10); document.querySelectorAll('[data-treatcount]').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); rebuildCreature(); }));

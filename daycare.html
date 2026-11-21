@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="v0.4 · Nov 15 2026">
+<meta name="build" content="v0.5 · Nov 21 2026">
 <meta name="robots" content="noindex">
 <title>Creature Daycare</title>
 <style>
@@ -185,7 +185,7 @@ h2{margin:0 0 6px;color:#c2563f;font-size:clamp(18px,4.6vw,24px)}
 <div id="toast"></div>
 
 <script>
-/* ---- lifted unchanged from creature-guide.html (Nov 14 2026 build): the creature drawing code ---- */
+/* ---- lifted unchanged from creature-guide.html (Nov 21 2026 build): the creature drawing code ---- */
 var CG=(function(){
 const SHAPE_PRESETS = {
   dollop:[33,31,33,37,41,44,45,44,41,37,33,31],
@@ -385,8 +385,67 @@ function jellyShape(x,y,color,delay){
     +'<ellipse cx="'+x+'" cy="'+(y-8.5)+'" rx="4" ry="1.6" fill="#fff" opacity="0.35"/>'
     +'</g>';
 }
+/* ---- drawn treats: foods with no emoji of their own (added Nov 21 2026) ---- */
+function treatWrap(delay,inner){
+  return '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur="2.8s" begin="'+delay+'" repeatCount="indefinite"/>'+inner+'</g>';
+}
+function marshBody(x,y,color,top){
+  const dk=darkenHex(color,0.30), lt=lightenHex(color,0.55);
+  return '<path d="M'+(x-9)+' '+(y-5)+' V'+(y+6)+' Q'+x+' '+(y+11)+' '+(x+9)+' '+(y+6)+' V'+(y-5)+' Z" fill="'+color+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<ellipse cx="'+x+'" cy="'+(y-5)+'" rx="9" ry="3.8" fill="'+(top||lt)+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-6)+' '+(y-1)+' V'+(y+5)+'" stroke="#fff" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>';
+}
+const DRAWN_TREATS = {
+  '__marsh__':{name:'Marshmallow',color:'#FFFFFF',draw:(x,y,c,d)=>treatWrap(d,marshBody(x,y,c))},
+  '__toasty__':{name:'Toasty',color:'#FFF3DC',draw:(x,y,c,d)=>treatWrap(d,
+    '<path d="M'+x+' '+(y+4)+' L'+(x+3)+' '+(y+13)+'" stroke="#8A5A3B" stroke-width="2" stroke-linecap="round"/>'
+    +marshBody(x,y-2,c,'#C98B4A')
+    +'<path d="M'+(x+2)+' '+(y+4)+' q4 1 6 -2" stroke="#C98B4A" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round"/>')},
+  '__cotton__':{name:'Cotton candy',color:'#F7A8D8',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.25), lt=lightenHex(c,0.5);
+    return treatWrap(d,'<path d="M'+(x-3.5)+' '+(y+3)+' L'+x+' '+(y+12)+' L'+(x+3.5)+' '+(y+3)+' Z" fill="#F6EFD8" stroke="#B9A988" stroke-width="1"/>'
+    +'<circle cx="'+(x-5)+'" cy="'+(y-1)+'" r="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/><circle cx="'+(x+5)+'" cy="'+(y-1)+'" r="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<circle cx="'+x+'" cy="'+(y-6)+'" r="6.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/><circle cx="'+x+'" cy="'+(y-1)+'" r="5" fill="'+c+'"/>'
+    +'<path d="M'+(x-3)+' '+(y-8)+' q3 -3 6 0" stroke="'+lt+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>');}},
+  '__pop__':{name:'Popsicle',color:'#FF8FA3',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<rect x="'+(x-1.7)+'" y="'+(y+3)+'" width="3.4" height="9" rx="1.5" fill="#E2C08D" stroke="#A98755" stroke-width="0.8"/>'
+    +'<rect x="'+(x-6.5)+'" y="'+(y-11)+'" width="13" height="16" rx="6" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-3)+' '+(y-7)+' V'+(y+1)+'" stroke="#fff" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>');}},
+  '__gummy__':{name:'Gummy bear',color:'#EC5C72',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30), o=' fill="'+c+'" stroke="'+dk+'" stroke-width="0.9"';
+    return treatWrap(d,'<circle cx="'+(x-4.5)+'" cy="'+(y-9)+'" r="2.4"'+o+'/><circle cx="'+(x+4.5)+'" cy="'+(y-9)+'" r="2.4"'+o+'/>'
+    +'<circle cx="'+(x-7)+'" cy="'+(y+1)+'" r="2.6"'+o+'/><circle cx="'+(x+7)+'" cy="'+(y+1)+'" r="2.6"'+o+'/>'
+    +'<circle cx="'+(x-4)+'" cy="'+(y+9)+'" r="2.8"'+o+'/><circle cx="'+(x+4)+'" cy="'+(y+9)+'" r="2.8"'+o+'/>'
+    +'<ellipse cx="'+x+'" cy="'+(y+4)+'" rx="6.2" ry="6.5"'+o+'/><circle cx="'+x+'" cy="'+(y-5)+'" r="5.6"'+o+'/>'
+    +'<circle cx="'+(x-2)+'" cy="'+(y-6)+'" r="0.8" fill="'+dk+'"/><circle cx="'+(x+2)+'" cy="'+(y-6)+'" r="0.8" fill="'+dk+'"/>'
+    +'<ellipse cx="'+(x-2)+'" cy="'+(y+2)+'" rx="1.6" ry="3" fill="#fff" opacity="0.45"/>');}},
+  '__macaron__':{name:'Macaron',color:'#C9A8E8',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<path d="M'+(x-10)+' '+(y+3)+' H'+(x+10)+' Q'+(x+10)+' '+(y+9)+' '+x+' '+(y+9)+' Q'+(x-10)+' '+(y+9)+' '+(x-10)+' '+(y+3)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<rect x="'+(x-10.5)+'" y="'+(y-1.5)+'" width="21" height="5" rx="2.5" fill="#FFF7E6" stroke="#D9C9A8" stroke-width="0.8"/>'
+    +'<path d="M'+(x-10)+' '+(y-1)+' Q'+(x-10)+' '+(y-9)+' '+x+' '+(y-9)+' Q'+(x+10)+' '+(y-9)+' '+(x+10)+' '+(y-1)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-5)+' '+(y-6)+' q4 -2 8 0" stroke="#fff" stroke-width="1.4" fill="none" opacity="0.6" stroke-linecap="round"/>');}},
+  '__bean__':{name:'Jelly bean',color:'#7BC86C',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);
+    return treatWrap(d,'<g transform="rotate(-25 '+x+' '+y+')"><path d="M'+(x-10)+' '+y+' C'+(x-10)+' '+(y-9)+' '+(x+10)+' '+(y-9)+' '+(x+10)+' '+y+' C'+(x+10)+' '+(y+8)+' '+(x+4)+' '+(y+7)+' '+x+' '+(y+4)+' C'+(x-4)+' '+(y+7)+' '+(x-10)+' '+(y+8)+' '+(x-10)+' '+y+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-6)+' '+(y-3)+' q5 -4 11 -1" stroke="#fff" stroke-width="1.6" fill="none" opacity="0.65" stroke-linecap="round"/></g>');}},
+  '__gumdrop__':{name:'Gumdrop',color:'#9B5DE5',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.30);let dots='';
+    [[-5,3],[0,-3],[5,2],[-2,6],[3,7],[-6,8],[6,7],[1,2]].forEach(p=>{dots+='<circle cx="'+(x+p[0])+'" cy="'+(y+p[1])+'" r="0.9" fill="#fff" opacity="0.85"/>';});
+    return treatWrap(d,'<path d="M'+(x-10)+' '+(y+10)+' Q'+(x-9)+' '+(y-10)+' '+x+' '+(y-10)+' Q'+(x+9)+' '+(y-10)+' '+(x+10)+' '+(y+10)+' Z" fill="'+c+'" stroke="'+dk+'" stroke-width="1" stroke-linejoin="round"/>'+dots);}},
+  '__cream__':{name:'Whipped cream',color:'#FFFFFF',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.22), o=' fill="'+c+'" stroke="'+dk+'" stroke-width="1"';
+    return treatWrap(d,'<ellipse cx="'+x+'" cy="'+(y+6)+'" rx="11" ry="5"'+o+'/><ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="4.5"'+o+'/><ellipse cx="'+x+'" cy="'+(y-5)+'" rx="5" ry="3.6"'+o+'/>'
+    +'<path d="M'+(x-2.5)+' '+(y-7)+' Q'+x+' '+(y-14)+' '+(x+3)+' '+(y-11)+' Q'+(x+1)+' '+(y-9)+' '+(x+2.5)+' '+(y-7)+' Z"'+o+'/>');}},
+  '__roll__':{name:'Cinnamon roll',color:'#E3B27A',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.38);let sp='M'+x+' '+y;
+    for(let i=1;i<=40;i++){const a=i*0.36, r=0.6+i*0.19; sp+=' L'+(x+Math.cos(a)*r).toFixed(1)+' '+(y+Math.sin(a)*r).toFixed(1);}
+    return treatWrap(d,'<circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="'+sp+'" stroke="'+dk+'" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    +'<path d="M'+(x-7)+' '+(y-3)+' q4 -6 9 -3 q4 2 5 -1" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.9" stroke-linecap="round"/>');}},
+  '__brownie__':{name:'Brownie',color:'#7A4B2A',draw:(x,y,c,d)=>{const dk=darkenHex(c,0.35), lt=lightenHex(c,0.22);
+    return treatWrap(d,'<rect x="'+(x-10)+'" y="'+(y-6)+'" width="20" height="15" rx="2.5" fill="'+c+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<path d="M'+(x-10)+' '+(y-3)+' Q'+(x-10)+' '+(y-8)+' '+(x-6)+' '+(y-8)+' H'+(x+6)+' Q'+(x+10)+' '+(y-8)+' '+(x+10)+' '+(y-3)+' Q'+(x+4)+' '+(y-1)+' '+x+' '+(y-3)+' Q'+(x-5)+' '+(y-5)+' '+(x-10)+' '+(y-3)+' Z" fill="'+lt+'" stroke="'+dk+'" stroke-width="1"/>'
+    +'<circle cx="'+(x-4)+'" cy="'+(y+3)+'" r="1.3" fill="'+dk+'"/><circle cx="'+(x+3)+'" cy="'+(y+5)+'" r="1.3" fill="'+dk+'"/><circle cx="'+(x+5)+'" cy="'+(y+1)+'" r="1.1" fill="'+dk+'"/>');}}
+};
+DRAWN_TREATS['__jelly__']={name:'Jelly',color:'#F48FB1',draw:jellyShape};
+function drawnTreat(t){ return (typeof t==='string' && Object.prototype.hasOwnProperty.call(DRAWN_TREATS,t)) ? DRAWN_TREATS[t] : null; }
+function toppingLabel(t){ const dt=drawnTreat(t); return dt ? dt.name : (t||''); }
 function treatSVG(cr,x,y,delay){
-  if(cr.topping==='__jelly__') return jellyShape(x,y,cr.treatColor||'#F48FB1',delay);
+  const dt=drawnTreat(cr.topping); if(dt) return dt.draw(x,y,cr.treatColor||dt.color,delay);
   return '<text class="ctop" x="'+x+'" y="'+y+'" font-size="22" text-anchor="middle" dominant-baseline="middle"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="2.8s" begin="'+delay+'" repeatCount="indefinite"/>'+(cr.topping||'')+'</text>';
 }
 function treatsSVG(cr,topY){

@@ -1,7 +1,7 @@
 # Game Shelf: Roadmap
 
 Repo: `motbuchanan/gameshelf` · Live: https://motbuchanan.github.io/gameshelf/
-Last updated: 2026-11-15
+Last updated: 2026-11-21
 
 This file is the single organizing record for the shelf: what each app is,
 what state it's in, what's shipped, and what's next. Update it when a version
@@ -140,7 +140,7 @@ so it is not in Most Played or the shelf achievements (no GAME_KEYS / NAMES entr
 - [ ] Art pass for the other contraptions and the moon (v0.6 detail is Test Yard + catapult) **IDEA**
 
 ### Creature Daycare: run a daycare for his own creatures  **ACTIVE**
-Path: `daycare.html` (+ `creature-guide.html` beside it) · Current: **v0.4** (2026-11-15) · shelf **v79** (Old Video Games box, ARCADE_H, sits after Oops Lab)
+Path: `daycare.html` (+ `creature-guide.html` beside it) · Current: **v0.5** (2026-11-21) · shelf **v79** (Old Video Games box, ARCADE_H, sits after Oops Lab)
 Multi-creature caregiving juggler. Each game day has a posted sign-in sheet plus one invite slot; 3 creatures at once
 (4 from Day 4); tap a creature to help it, line up one NEXT; ignored needs go fussy then loud (loud spreads to
 creatures standing close); stuck moments on any task (calm down, then find what helps); can't lose, each creature
@@ -150,6 +150,7 @@ READ ONLY, never written by the daycare) and drawn with the Guide's own drawing 
 "Creature Maker" opens `creature-guide.html` in a frame; "Meet" shows a creature's Guide page.
 Progress in localStorage `daycare_v1` (v2 schema). No gamenight.js and no `_games` record yet, so no GAME_KEYS /
 achievements NAMES entry needed. `creature-guide.html` is in the sw.js precache list: it must stay in the repo root.
+v0.5: creature-guide.html gained 12 drawn treats (marshmallow and other foods with no emoji); upload it together with daycare.html.
 Full plan and ledger: `daycare-plan.md`.
 - [ ] Phase 2: creature book, bond levels unlock story pages and learned skills; quirks hidden until he sees them **IDEA**
 - [ ] Phase 3: wallet, build and upgrade, creature requests, fourth-creature spot as a purchase **IDEA**
