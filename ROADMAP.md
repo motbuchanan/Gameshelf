@@ -1,7 +1,7 @@
 # Game Shelf: Roadmap
 
 Repo: `motbuchanan/gameshelf` · Live: https://motbuchanan.github.io/gameshelf/
-Last updated: 2026-11-21
+Last updated: 2026-12-01
 
 This file is the single organizing record for the shelf: what each app is,
 what state it's in, what's shipped, and what's next. Update it when a version
@@ -15,6 +15,18 @@ ships or a decision changes. Keep entries short. Status tags:
 ---
 
 ## Shelf-wide
+
+- [x] **Dec 1 2026 break sweep fixes** (no CACHE bump: precache list unchanged):
+  sw.js lets ?vc= version checks go straight to the network and answers
+  SKIP_WAITING. Stick v0.6.1 (its sw.js deleted every other cache on the site,
+  now only stick-*; Today card 3 crashed because the Beat menu skipped book
+  beats). Daycare v0.5.1 (launch reload only from the title screen in the first
+  6 s, onto a higher number). Coloring Book v0.12.1 (Shelf, New and Gallery
+  save a coloring in progress first). Haunt Inc v4.11 (short landscape: the app
+  scrolls and the dock with its tabs stays pinned). Each of these four now has
+  the shared "Version check v1" block: tap the badge to check the live page.
+  The Nov 13 "Version check v1" batch for the other shelf apps is NOT in the
+  repo (checked Dec 1); it still needs uploading.
 
 - [x] **Share the Shelf**: double-tap the version badge (`verBadge`) shows a QR
   to the shelf index + Add-to-Home-Screen hint. Wired natively into shelf

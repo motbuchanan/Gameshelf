@@ -43,11 +43,13 @@ self.addEventListener("activate",e=>{
   }).then(()=>self.clients.claim()));
 });
 function stripped(req){const u=new URL(req.url);return u.origin+u.pathname;}
+self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting();});
 self.addEventListener("fetch",e=>{
   const req=e.request;
   if(req.method!=="GET")return;
   const u=new URL(req.url);
   if(u.origin!==location.origin)return; // Firebase etc. go straight through
+  if(u.searchParams.has("vc"))return; // version checks (Version check v1) always go to the network, never answered from cache
   e.respondWith(
     fetch(req).then(resp=>{
       if(resp&&resp.ok){const cl=resp.clone();caches.open(CACHE).then(c=>c.put(stripped(req),cl));}
