@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="build" content="v0.6.1 · Dec 1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#171a20">
 <meta name="mobile-web-app-capable" content="yes">
@@ -129,7 +130,7 @@
     <h1>ST<span style="color:var(--gold)">I</span>CK</h1>
     <p class="sub" style="margin:0">see · tap · internalize · count · keep time</p>
   </div>
-  <span id="verBadge">v0.6 · Nov 12</span>
+  <span id="verBadge">v0.6.1 · Dec 1</span>
 </div>
 <div class="bar" style="margin-top:8px">
   <div class="seg" id="modeSeg">
@@ -300,10 +301,10 @@
 
 <script>
 'use strict';
-const VER='v0.6 · Nov 12';
+const VER='v0.6.1 · Dec 1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let toastT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600);}
-$('#verBadge').onclick=()=>toast('STICK '+VER);
+/* the version badge checks for a newer build (version check block at the end of the page) */
 
 /* ---------- storage ---------- */
 const STORE='stickProg_v1'; let mem={}; let lefty=false;
@@ -631,7 +632,7 @@ const SONGS=[
  {id:'slow',name:'Slow Jam',bpm:70,prog:[0,5,7,5],bass:'quarters',chord:'pad'},
  {id:'waltz',name:'Carousel Waltz',bpm:120,prog:[0,5,7,0],bass:'waltz',chord:'pad',beats:3},
 ];
-function fillSongPats(){ const sel=$('#songPat'); sel.innerHTML=''; BEATS.filter(p=>p.g==='beats').concat(P.mine).forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.name; sel.appendChild(o); }); sel.value='money'; }
+function fillSongPats(){ const sel=$('#songPat'); sel.innerHTML=''; BEATS.filter(p=>p.g==='beats'||p.g==='sheet').concat(P.mine).forEach(p=>{ const o=document.createElement('option'); o.value=p.id; o.textContent=p.name; sel.appendChild(o); }); sel.value='money'; }
 $('#songSel').innerHTML=SONGS.map(s=>`<option value="${s.id}">${s.name} · ${s.bpm} bpm</option>`).join(''); fillSongPats();
 function synthNote(freq,t,dur,type,gain,lp){ const a=ac(); const o=a.createOscillator(); o.type=type; o.frequency.value=freq; const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=lp||1200; const g=a.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(gain,t+.01); g.gain.setValueAtTime(gain,t+dur*.7); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(f); f.connect(g); g.connect(master); o.start(t); track(o,t,dur); }
 const F=n=>55*Math.pow(2,n/12);
@@ -656,7 +657,7 @@ function laneDraw(cv,s,el,opts){ const ctx=cv.getContext('2d'); const W=cv.width
   ctx.fillStyle='#ffda73'; ctx.fillRect(lineX-1.5*devicePixelRatio,0,3*devicePixelRatio,H);
   if(opts&&opts.countText){ ctx.fillStyle='#fff'; ctx.font=`bold ${40*devicePixelRatio}px 'Trebuchet MS',sans-serif`; ctx.textAlign='center'; ctx.fillText(opts.countText,W/2,H/2+14*devicePixelRatio); ctx.textAlign='left'; }
 }
-$('#songGo').onclick=()=>{ const song=SONGS.find(s=>s.id===$('#songSel').value); let pat=patById($('#songPat').value); if(song.beats===3 && pat.beats!==3){ pat=patById('waltz'); } if(pat.beats!==(song.beats||4)){ toast('That beat is '+pat.beats+'/4; pick a '+(song.beats||4)+'/4 song'); return; }
+$('#songGo').onclick=()=>{ const song=SONGS.find(s=>s.id===$('#songSel').value); let pat=patById($('#songPat').value); if(!pat){ toast('Pick a beat first'); return; } if(song.beats===3 && pat.beats!==3){ pat=patById('waltz'); } if(pat.beats!==(song.beats||4)){ toast('That beat is '+pat.beats+'/4; pick a '+(song.beats||4)+'/4 song'); return; }
   const bars=+$('#songBars').value; const guide=$('#songGuide').checked; const res=pat.res===16?16:8; buildCount($('#songCount'),pat.beats,res); let countTxt=''; let scorer;
   const s=runPattern(pat,{loops:bars,countIn:1,bpm:song.bpm,sound:guide,voice:true,click:false,
     onStep:(n,st,t,inC)=>{ if(!inC) songStep(song,n-s.countIn*s.steps,st,t,s.sp); else if(st%4===0) click(t,st===0); const d=Math.max(0,(t-ac().currentTime)*1000); setTimeout(()=>{ setCount($('#songCount'),st,res); countTxt=inC&&st%4===0?String(1+st/4):''; },d); },
@@ -887,6 +888,100 @@ $('#introBtn').onclick=()=>showWelcome();
 // deep link: ?pat=t7&bpm=70&prove=1
 (function(){ const q=new URLSearchParams(location.search); const id=q.get('pat'); if(q.get('bpm')){ bpm=Math.max(40,Math.min(200,+q.get('bpm')||80)); $('#bpm').value=bpm; } if(id&&patById(id)){ const p=patById(id); setMode('patterns'); patGroup=p.g; $$('#patGroupSeg button').forEach(x=>x.classList.toggle('active',x.dataset.g===p.g)); if(q.get('prove')){ lp='prove'; $$('#lpSeg button').forEach(x=>x.classList.toggle('active',x.dataset.lp==='prove')); } listPatterns(); openPat(p); } else if(q.get('teacher')!==null){ setMode('tour'); } else { setMode('today'); if(!P.seen) showWelcome(); } })();
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+</script>
+<script>window.VC_CFG={v:"v0.6.1 · Dec 1",badge:"#verBadge"};</script>
+<!-- Version check v1 · Dec 1 2026: tap the version badge to check for a newer build; also checks on its own a few seconds after opening and when the app comes back to the front. -->
+<script>
+(function(){
+  var C = window.VC_CFG || {};
+  var CUR = String(C.v || '');
+  var RE = C.re || /<meta\s+name=["']build["']\s+content=["']([^"']+)["']/i;
+  var lastAuto = 0, busy = false, box = null, going = false;
+  function num(s){ var m = String(s||'').match(/(\d+(?:\.\d+)*)/); return m ? m[1].split('.').map(Number) : null; }
+  function newer(a, b){ a = num(a); b = num(b); if(!a || !b) return false;
+    for(var i=0;i<Math.max(a.length,b.length);i++){ var x=a[i]||0, y=b[i]||0; if(x!==y) return x>y; } return false; }
+  function el(tag, css, txt){ var e=document.createElement(tag); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; }
+  function close(){ if(box && box.parentNode) box.parentNode.removeChild(box); box=null; }
+  function show(msg, live){
+    close();
+    box = el('div','position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;width:min(92vw,380px);box-sizing:border-box;background:#14181f;color:#f2f4f7;border:1px solid #3a4250;border-radius:14px;padding:14px 16px;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:left');
+    box.setAttribute('role','status'); box.setAttribute('aria-live','polite');
+    var p = el('div','overflow-wrap:anywhere', msg); box.appendChild(p);
+    var row = el('div','display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end');
+    if(live){
+      var note = el('div','font-size:13px;opacity:.75;margin-top:6px','If it still shows the old number after updating, close the app fully and open it again.');
+      box.appendChild(note);
+      var up = el('button','min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#4cf0e0;color:#071214;font:600 15px system-ui,sans-serif;cursor:pointer','Update');
+      up.onclick = function(){ update(live); };
+      row.appendChild(up);
+    }
+    var x = el('button','min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #3a4250;background:transparent;color:#f2f4f7;font:15px system-ui,sans-serif;cursor:pointer', live ? 'Later' : 'OK');
+    x.onclick = close; row.appendChild(x);
+    if(busy && !live){ x.style.display='none'; }
+    box.appendChild(row);
+    (document.body || document.documentElement).appendChild(box);
+  }
+  function go(live){
+    if(going) return; going = true;
+    var q = location.search.replace(/^\?/, '').split('&').filter(function(x){ return x && !/^(v|vc)=/.test(x); });
+    q.push('v=' + encodeURIComponent(num(live) ? num(live).join('.') : Date.now()));
+    var u = location.pathname + '?' + q.join('&') + location.hash; /* keeps any other address options, like ?app= or ?pat= */
+    try{ location.replace(u); }catch(e){ location.reload(); }
+  }
+  function update(live){
+    show('Updating to ' + live + '...');
+    try{ if(typeof C.save === 'function') C.save(); }catch(e){}
+    var sw = navigator.serviceWorker;
+    if(!sw || !sw.getRegistration){ go(live); return; }
+    sw.getRegistration().then(function(r){
+      if(!r){ go(live); return; }
+      sw.addEventListener('controllerchange', function(){ go(live); });
+      r.update().then(function(){
+        var w = r.waiting || r.installing;
+        if(w){ try{ w.postMessage({type:'SKIP_WAITING'}); }catch(e){} setTimeout(function(){ go(live); }, 4000); }
+        else go(live);
+      }).catch(function(){ go(live); });
+    }).catch(function(){ go(live); });
+  }
+  function fetchLive(){
+    return new Promise(function(res, rej){
+      var done = false, ctl = null;
+      try{ ctl = new AbortController(); }catch(e){}
+      var t = setTimeout(function(){ if(ctl) try{ ctl.abort(); }catch(e){} if(!done){ done = true; rej(new Error('timeout')); } }, 8000);
+      try{
+        fetch(location.pathname + '?vc=' + Date.now(), {cache:'no-store', signal: ctl ? ctl.signal : undefined})
+          .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function(txt){ var m = txt.match(RE); if(!m || !num(m[1])) throw new Error('no version'); if(!done){ done = true; clearTimeout(t); res(m[1].trim()); } })
+          .catch(function(e){ if(!done){ done = true; clearTimeout(t); rej(e); } });
+      }catch(e){ done = true; clearTimeout(t); rej(e); }
+    });
+  }
+  var wantShow = false;
+  function check(auto){
+    if(!auto){ wantShow = true; show('Checking for a newer version...'); }
+    if(busy) return; busy = true;
+    fetchLive().then(function(live){ busy = false; var loud = wantShow; wantShow = false;
+      if(newer(live, CUR)) show('New version ' + live + ' is ready.', live);
+      else if(loud) show('You have the latest (' + CUR + ').');
+    }, function(){ busy = false; var loud = wantShow; wantShow = false; if(loud) show("Can't check right now. Try again when you're online."); });
+  }
+  function auto(){ if(document.hidden || /^(file|content):/.test(location.protocol)) return; var n = Date.now(); if(n - lastAuto < 10*60*1000) return; lastAuto = n; check(true); }
+  window.VC = { check: function(){ check(false); }, newer: newer, live: fetchLive, update: update, current: CUR };
+  function bind(){
+    var b = C.badge ? document.querySelectorAll(C.badge) : [];
+    for(var i=0;i<b.length;i++){ (function(e){
+      e.style.cursor = 'pointer'; if(!e.getAttribute('role')) e.setAttribute('role','button');
+      if(!e.hasAttribute('tabindex')) e.setAttribute('tabindex','0');
+      e.setAttribute('aria-label', 'Version ' + CUR + '. Tap to check for a newer version');
+      e.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopImmediatePropagation(); check(false); }, true);
+      e.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); check(false); } });
+    })(b[i]); }
+    if(C.auto === false) return; /* the app runs its own automatic check */
+    setTimeout(auto, 4000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) auto(); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+})();
 </script>
 </body>
 </html>
